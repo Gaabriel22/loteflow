@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react"
+import { useId, useMemo, useState } from "react"
+import type { BatchRange } from "@/domain/export/batch-ranges"
 import {
   getDataExportRow,
   getDataExportRowIndexes,
@@ -33,13 +34,19 @@ function showCell(value: string | undefined) {
 export function DataExportPreview({
   input,
   columnCount,
+  batch,
 }: {
   input: DataExportInput
   columnCount: number
+  batch?: { range: BatchRange; number: number }
 }) {
+  const columnId = useId()
   const [column, setColumn] = useState(0)
   const [page, setPage] = useState(0)
-  const indexes = useMemo(() => getDataExportRowIndexes(input), [input])
+  const indexes = useMemo(() => {
+    const all = getDataExportRowIndexes(input)
+    return batch ? all.slice(batch.range.start, batch.range.end) : all
+  }, [input, batch])
   const { offset, end } = getPageWindow(indexes.length, page)
   const columnLabel = (index: number) =>
     `Coluna ${index + 1}: ${input.document.headers[index] || "Sem cabeçalho"}`
@@ -47,16 +54,14 @@ export function DataExportPreview({
   return (
     <div className="grid min-w-0 gap-3">
       <Field>
-        <FieldLabel htmlFor="data-export-column">
-          Coluna para conferir no CSV
-        </FieldLabel>
+        <FieldLabel htmlFor={columnId}>Coluna para conferir no CSV</FieldLabel>
         <Select
           value={String(column)}
           onValueChange={(value) => {
             if (value !== null) setColumn(Number(value))
           }}
         >
-          <SelectTrigger id="data-export-column" className="w-full">
+          <SelectTrigger id={columnId} className="w-full">
             <SelectValue>{(value) => columnLabel(Number(value))}</SelectValue>
           </SelectTrigger>
           <SelectContent alignItemWithTrigger={false}>
@@ -71,8 +76,16 @@ export function DataExportPreview({
         </Select>
       </Field>
       <Table
-        aria-label="Conferência dos dados para exportação"
-        containerAriaLabel="Original, cópia e CSV. Role para conferir todas as colunas."
+        aria-label={
+          batch
+            ? `Conferência dos dados do lote ${batch.number}`
+            : "Conferência dos dados para exportação"
+        }
+        containerAriaLabel={
+          batch
+            ? `Original, cópia e CSV do lote ${batch.number}. Role para conferir todas as colunas.`
+            : "Original, cópia e CSV. Role para conferir todas as colunas."
+        }
         containerClassName="rounded-lg border border-border"
       >
         <TableCaption>
@@ -110,7 +123,9 @@ export function DataExportPreview({
             const current = getDataExportRow(input, originalIndex)[column]
             return (
               <TableRow key={originalIndex}>
-                <TableHead scope="row">{offset + index + 1}</TableHead>
+                <TableHead scope="row">
+                  {(batch?.range.start ?? 0) + offset + index + 1}
+                </TableHead>
                 <TableCell>
                   {input.document.sourceLines?.[originalIndex] ??
                     "Não disponível"}
@@ -134,7 +149,11 @@ export function DataExportPreview({
         </TableBody>
       </Table>
       <CsvPagination
-        label="Paginação da conferência do CSV"
+        label={
+          batch
+            ? `Paginação da conferência do lote ${batch.number}`
+            : "Paginação da conferência do CSV"
+        }
         totalCount={indexes.length}
         page={page}
         onPageChange={setPage}

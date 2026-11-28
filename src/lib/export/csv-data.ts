@@ -20,8 +20,22 @@ export function createCsvDataExport(
   input: DataExportInput,
   maxBytes = MAX_DATA_EXPORT_BYTES,
 ): CsvDataExport {
+  const indexes = getDataExportRowIndexes(input)
+  return serializeCsvData(
+    {
+      headers: input.document.headers,
+      rows: indexes.map((index) => getDataExportRow(input, index)),
+    },
+    maxBytes,
+  )
+}
+
+export function serializeCsvData(
+  input: { headers: readonly string[]; rows: readonly (readonly string[])[] },
+  maxBytes = MAX_DATA_EXPORT_BYTES,
+): CsvDataExport {
   let protectedCellCount = 0
-  let columnCount = input.document.headers.length
+  let columnCount = input.headers.length
   function protectRow(row: readonly string[]) {
     columnCount = Math.max(columnCount, row.length)
     return row.map((value) => {
@@ -30,11 +44,7 @@ export function createCsvDataExport(
       return protectedValue
     })
   }
-  const indexes = getDataExportRowIndexes(input)
-  const rows = [
-    protectRow(input.document.headers),
-    ...indexes.map((index) => protectRow(getDataExportRow(input, index))),
-  ]
+  const rows = [protectRow(input.headers), ...input.rows.map(protectRow)]
   const csv = `\uFEFF${unparse(rows, { delimiter: ";", newline: "\r\n", quotes: true, skipEmptyLines: false })}`
   const byteCount = new TextEncoder().encode(csv).byteLength
   if (byteCount > maxBytes)
@@ -42,7 +52,7 @@ export function createCsvDataExport(
   return {
     csv,
     protectedCellCount,
-    recordCount: indexes.length,
+    recordCount: input.rows.length,
     columnCount,
     byteCount,
   }

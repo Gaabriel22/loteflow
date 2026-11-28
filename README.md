@@ -86,6 +86,18 @@ Antes do download, autorize a proteção indicada. Cabeçalhos e células inicia
 
 Preparação pode ser cancelada ou descartada. Edição, restauração, lote, remapeamento, perfil, obrigatoriedade, arquivo ou aba invalidam CSV/consentimento anteriores. Limite de saída: 64 MiB; falhas não baixam conteúdo parcial. Worker é encerrado ao concluir, cancelar ou falhar; Object URL é revogada após solicitar download. Tudo permanece local, sem persistência ou envio. O relatório de apontamentos mantém nome e ação próprios.
 
+## Dividir em lotes CSV
+
+Em **Dividir dados em lotes**, escolha de 1 a 20.000 registros de dados por lote. Cabeçalho não conta nessa quantidade. A sugestão de 1.000 é editável e não garante aceitação pelo ERP. **Preparar lotes CSV** reúne todos os registros atuais, independentemente de mapeamento, página ou filtros, em faixas consecutivas. O último lote contém o restante; cada CSV repete o cabeçalho.
+
+O manifesto mostra arquivo, faixa global, quantidade, bytes e células protegidas, com até 100 lotes por página. Use **Conferir lote N** para consultar original/cópia/CSV de qualquer lote por coluna e página. Os números de registro continuam globais na cópia, e a origem continua a do documento importado. Alterações confirmadas, removidos e linhas irregulares seguem a mesma política da exportação integral.
+
+Após conferir e autorizar a proteção, **Baixar ZIP dos lotes** solicita `loteflow-lotes.zip`, contendo somente `loteflow-lote-00001.csv` e seguintes, em ordem. Cada CSV usa UTF-8/BOM, ponto e vírgula, CRLF, aspas e a mesma proteção explícita com apóstrofo. Cabeçalhos repetidos entre arquivos contam novamente no total de células protegidas. CSVs da aba XLSX aberta contêm somente seus valores, sem outras abas ou estilos. Confira códigos/negativos/zeros no destino; não há promessa de proteção universal ou compatibilidade ERP.
+
+Toda preparação ocorre em Worker cancelável. Soma dos CSVs e ZIP final têm limite de 64 MiB cada, sem download parcial. Muitos lotes pequenos repetem mais cabeçalhos: se atingir o limite, aumente registros por lote ou use arquivo menor. O ZIP armazena os CSVs sem compressão de conteúdo. Zero registros não cria ZIP vazio; use a exportação integral para baixar só o cabeçalho. Mudar quantidade ou revisão invalida ZIP/consentimento anteriores. Não há transmissão, persistência ou múltiplos downloads automáticos; Object URL é revogada após solicitar o download.
+
+O componente de composição da revisão foi separado de seus seletores (`csv-column-fields.tsx`), tabela paginada (`mapped-csv-preview-table.tsx`) e ciclo de edição/restauração (`use-csv-working-copy.ts`). Perfil, obrigatoriedade, paginação, foco e regras de invalidação permanecem nos contratos existentes.
+
 ## Validações genéricas e localização
 
 Em **Campos obrigatórios**, use os checkboxes para exigir preenchimento dos campos mapeados. Descrição, Preço e Estoque são obrigatórios por padrão; SKU e GTIN, opcionais. Campos opcionais vazios não recebem erro de formato, mas valores preenchidos continuam sendo validados. Se todos os campos mapeados estiverem vazios, a linha gera somente um Aviso. A seleção permanece ao editar, restaurar, paginar ou remapear; trocar arquivo/aba restaura o padrão. Isso não altera células nem define regras de ERP.
@@ -130,6 +142,6 @@ Metadados, Open Graph, robots e sitemap descrevem apenas a página pública atua
 
 ## Limites desta fundação
 
-O mapeamento e a edição manual são temporários no navegador. A revisão e o relatório cobrem todo o CSV ou a aba XLSX aberta. O perfil Bling é experimental e parcial. Há exportação CSV completa da cópia atual. Não há detecção automática, validação completa de ERP, exportação XLSX, divisão em lotes ou promessa de compatibilidade. A auditoria axe não comprova conformidade WCAG 2.2 AA; ela complementa testes por teclado e revisão manual.
+O mapeamento e a edição manual são temporários no navegador. A revisão e o relatório cobrem todo o CSV ou a aba XLSX aberta. O perfil Bling é experimental e parcial. Há exportação CSV completa da cópia atual. Não há detecção automática, validação completa de ERP, exportação XLSX ou promessa de compatibilidade. A auditoria axe não comprova conformidade WCAG 2.2 AA; ela complementa testes por teclado e revisão manual.
 
 A hospedagem prevista é Cloudflare. A etapa de publicação verificará build, headers/CSP, módulos Worker e domínio no ambiente real, conforme o [roadmap](docs/ROADMAP.md#hospedagem-na-cloudflare).

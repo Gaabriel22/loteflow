@@ -8,6 +8,16 @@ afterEach(() => {
 })
 
 describe("download local", () => {
+  it("não aloca URL se falhar a criação do elemento de download", () => {
+    vi.stubGlobal("document", {
+      createElement: () => {
+        throw new Error("bloqueado")
+      },
+    })
+    const create = vi.spyOn(URL, "createObjectURL")
+    expect(() => downloadCsv("dados")).toThrow("bloqueado")
+    expect(create).not.toHaveBeenCalled()
+  })
   it.each([false, true])(
     "libera link e URL mesmo com falha de click: %s",
     (fails) => {
