@@ -14,6 +14,9 @@
 /coverage
 /playwright-report/
 /test-results/
+/.playwright-mcp/
+/.impeccable/review/
+/.impeccable/questions/
 
 # next.js
 /.next/

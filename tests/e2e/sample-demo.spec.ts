@@ -30,14 +30,17 @@ test("carrega a demonstração fictícia sem enviar dados", async ({
       })
       .getByRole("status"),
   ).toHaveText("22 linhas fictícias analisadas. 7 apontamentos em 6 linhas.")
-  await expect(page.getByRole("table")).toBeVisible()
-  await expect(page.getByRole("row")).toHaveCount(7)
-  await expect(page.getByRole("columnheader", { name: "SKU" })).toBeVisible()
+  await expect(page.locator("#demonstracao").getByRole("table")).toBeVisible()
+  await expect(page.locator("#demonstracao").getByRole("row")).toHaveCount(7)
+  await expect(
+    page.locator("#demonstracao").getByRole("columnheader", { name: "SKU" }),
+  ).toBeVisible()
   await expect(
     page.getByRole("columnheader", { name: "Apontamentos" }),
   ).toBeVisible()
   await expect(
     page
+      .locator("#demonstracao")
       .getByRole("row")
       .filter({ hasText: "Bolsa de lona" })
       .getByText("GTIN", { exact: true }),

@@ -90,7 +90,7 @@ test("escolhe aba, preserva zeros, revisa e exporta sem enviar conteúdo", async
     exact: true,
   })
   await expect(picker).toBeVisible()
-  await expect(page.getByRole("table")).toHaveCount(0)
+  await expect(page.locator("#importar-csv").getByRole("table")).toHaveCount(0)
   await expect(
     page.getByRole("button", { name: "Abrir aba", exact: true }),
   ).toBeDisabled()
@@ -138,7 +138,7 @@ test("escolhe aba, preserva zeros, revisa e exporta sem enviar conteúdo", async
   expect(accessibility.violations).toEqual([])
   await picker.click()
   await page.getByRole("option", { name: "Outra aba", exact: true }).click()
-  await expect(page.getByRole("table")).toHaveCount(0)
+  await expect(page.locator("#importar-csv").getByRole("table")).toHaveCount(0)
   await page.getByRole("button", { name: "Abrir aba", exact: true }).click()
   await expect(page.locator("#csv-column-mapping-status")).toContainText(
     "0 de 5",
@@ -165,7 +165,7 @@ test("recusa fórmula e arquivo incompatível, recupera com CSV e limpa seleçã
   await expect(page.locator("#importar-csv").getByRole("alert")).toContainText(
     "fórmulas, erros ou células mescladas",
   )
-  await expect(page.getByRole("table")).toHaveCount(0)
+  await expect(page.locator("#importar-csv").getByRole("table")).toHaveCount(0)
   await input.setInputFiles({
     name: "falso.xlsx",
     mimeType: "application/octet-stream",
@@ -184,11 +184,11 @@ test("recusa fórmula e arquivo incompatível, recupera com CSV e limpa seleçã
     "extensão .csv ou .xlsx",
   )
   await input.setInputFiles("tests/fixtures/produtos.csv")
-  await expect(page.getByRole("table")).toBeVisible()
+  await expect(page.locator("#importar-csv").getByRole("table")).toBeVisible()
   await page
     .getByRole("button", { name: "Limpar arquivo", exact: true })
     .click()
-  await expect(page.getByRole("table")).toHaveCount(0)
+  await expect(page.locator("#importar-csv").getByRole("table")).toHaveCount(0)
 })
 
 test("cancela inspeção XLSX e ignora resultado anterior", async ({ page }) => {
@@ -208,5 +208,5 @@ test("cancela inspeção XLSX e ignora resultado anterior", async ({ page }) => 
     page.getByRole("combobox", { name: "Aba da planilha", exact: true }),
   ).toHaveCount(0)
   await input.setInputFiles("tests/fixtures/produtos.csv")
-  await expect(page.getByRole("table")).toBeVisible()
+  await expect(page.locator("#importar-csv").getByRole("table")).toBeVisible()
 })

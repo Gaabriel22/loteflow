@@ -47,7 +47,7 @@ test("prévia CSV não tem violações WCAG 2.2 A/AA detectáveis por axe", asyn
   await page
     .getByLabel("Arquivo CSV ou XLSX", { exact: true })
     .setInputFiles("tests/fixtures/produtos.csv")
-  await expect(page.getByRole("table")).toBeVisible()
+  await expect(page.locator("#importar-csv").getByRole("table")).toBeVisible()
 
   const results = await new AxeBuilder({ page })
     .withTags([

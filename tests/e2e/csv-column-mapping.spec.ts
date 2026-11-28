@@ -48,7 +48,7 @@ test("mapeia colunas repetidas e preserva os valores originais", async ({
   await expect(mappedTable).toContainText("000123")
   await expect(mappedTable).toContainText("Produto correto")
   await expect(mappedTable).toContainText("=1+1")
-  await expect(page.getByRole("table")).toHaveCount(4)
+  await expect(page.locator("#importar-csv").getByRole("table")).toHaveCount(4)
   const selectionRequests = requests.slice(requestCountBeforeSelection)
   expect(selectionRequests.some((request) => request.method === "POST")).toBe(
     false,

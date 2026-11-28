@@ -18,7 +18,7 @@ test("lê tabulação com BOM, aspas, acentos e identificadores como texto", asy
   await expect(page.locator("#csv-import-status")).toContainText(
     "2 registros e 3 colunas",
   )
-  const table = page.getByRole("table")
+  const table = page.locator("#importar-csv").getByRole("table")
   await expect(
     table.getByRole("columnheader", { name: "SKU", exact: true }),
   ).toBeVisible()
@@ -36,7 +36,7 @@ test("rejeita codificações incompatíveis e bytes inválidos tardios e recuper
   await page.goto("/#importar-csv")
   const file = page.getByLabel("Arquivo CSV ou XLSX", { exact: true })
   await file.setInputFiles("tests/fixtures/produtos.csv")
-  await expect(page.getByRole("table")).toBeVisible()
+  await expect(page.locator("#importar-csv").getByRole("table")).toBeVisible()
   const incompatibleFiles = [
     Buffer.from("SKU,Descrição\n001,Café", "latin1"),
     Buffer.from("\uFEFFSKU,Nome\n001,Café", "utf16le"),
@@ -56,10 +56,14 @@ test("rejeita codificações incompatíveis e bytes inválidos tardios e recuper
     await expect(
       page.locator("#importar-csv").getByRole("alert"),
     ).toContainText("Salve uma cópia CSV em UTF-8")
-    await expect(page.getByRole("table")).toHaveCount(0)
+    await expect(page.locator("#importar-csv").getByRole("table")).toHaveCount(
+      0,
+    )
     await expect(file).toBeEnabled()
   }
   await file.setInputFiles("tests/fixtures/produtos.csv")
   await expect(page.locator("#importar-csv").getByRole("alert")).toHaveCount(0)
-  await expect(page.getByRole("table")).toContainText("Café, torrado")
+  await expect(page.locator("#importar-csv").getByRole("table")).toContainText(
+    "Café, torrado",
+  )
 })

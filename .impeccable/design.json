@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T23:13:29.742Z",
+  "title": "Design System: LoteFlow",
+  "extensions": {
+    "colorMeta": {
+      "background": {
+        "role": "neutral",
+        "displayName": "Papel frio",
+        "tonalRamp": [
+          "oklch(15.00% 0.0029 264.54)",
+          "oklch(26.43% 0.0029 264.54)",
+          "oklch(37.86% 0.0029 264.54)",
+          "oklch(49.29% 0.0029 264.54)",
+          "oklch(60.71% 0.0029 264.54)",
+          "oklch(72.14% 0.0029 264.54)",
+          "oklch(83.57% 0.0029 264.54)",
+          "oklch(95.00% 0.0029 264.54)"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Tinta azul",
+        "tonalRamp": [
+          "oklch(15.00% 0.0676 260.37)",
+          "oklch(26.43% 0.0676 260.37)",
+          "oklch(37.86% 0.0676 260.37)",
+          "oklch(49.29% 0.0676 260.37)",
+          "oklch(60.71% 0.0676 260.37)",
+          "oklch(72.14% 0.0676 260.37)",
+          "oklch(83.57% 0.0676 260.37)",
+          "oklch(95.00% 0.0676 260.37)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Folha branca",
+        "tonalRamp": [
+          "oklch(15.00% 0.0000 89.88)",
+          "oklch(26.43% 0.0000 89.88)",
+          "oklch(37.86% 0.0000 89.88)",
+          "oklch(49.29% 0.0000 89.88)",
+          "oklch(60.71% 0.0000 89.88)",
+          "oklch(72.14% 0.0000 89.88)",
+          "oklch(83.57% 0.0000 89.88)",
+          "oklch(95.00% 0.0000 89.88)"
+        ]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Azul de a??o",
+        "tonalRamp": [
+          "oklch(15.00% 0.2193 265.69)",
+          "oklch(26.43% 0.2193 265.69)",
+          "oklch(37.86% 0.2193 265.69)",
+          "oklch(49.29% 0.2193 265.69)",
+          "oklch(60.71% 0.2193 265.69)",
+          "oklch(72.14% 0.2193 265.69)",
+          "oklch(83.57% 0.2193 265.69)",
+          "oklch(95.00% 0.2193 265.69)"
+        ]
+      },
+      "secondary": {
+        "role": "secondary",
+        "displayName": "Lima de confer?ncia",
+        "tonalRamp": [
+          "oklch(15.00% 0.1652 119.79)",
+          "oklch(26.43% 0.1652 119.79)",
+          "oklch(37.86% 0.1652 119.79)",
+          "oklch(49.29% 0.1652 119.79)",
+          "oklch(60.71% 0.1652 119.79)",
+          "oklch(72.14% 0.1652 119.79)",
+          "oklch(83.57% 0.1652 119.79)",
+          "oklch(95.00% 0.1652 119.79)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Faixa de apoio",
+        "tonalRamp": [
+          "oklch(15.00% 0.0074 260.73)",
+          "oklch(26.43% 0.0074 260.73)",
+          "oklch(37.86% 0.0074 260.73)",
+          "oklch(49.29% 0.0074 260.73)",
+          "oklch(60.71% 0.0074 260.73)",
+          "oklch(72.14% 0.0074 260.73)",
+          "oklch(83.57% 0.0074 260.73)",
+          "oklch(95.00% 0.0074 260.73)"
+        ]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Texto de apoio",
+        "tonalRamp": [
+          "oklch(15.00% 0.0420 262.58)",
+          "oklch(26.43% 0.0420 262.58)",
+          "oklch(37.86% 0.0420 262.58)",
+          "oklch(49.29% 0.0420 262.58)",
+          "oklch(60.71% 0.0420 262.58)",
+          "oklch(72.14% 0.0420 262.58)",
+          "oklch(83.57% 0.0420 262.58)",
+          "oklch(95.00% 0.0420 262.58)"
+        ]
+      },
+      "accent": {
+        "role": "neutral",
+        "displayName": "Azul lavado",
+        "tonalRamp": [
+          "oklch(15.00% 0.0206 274.04)",
+          "oklch(26.43% 0.0206 274.04)",
+          "oklch(37.86% 0.0206 274.04)",
+          "oklch(49.29% 0.0206 274.04)",
+          "oklch(60.71% 0.0206 274.04)",
+          "oklch(72.14% 0.0206 274.04)",
+          "oklch(83.57% 0.0206 274.04)",
+          "oklch(95.00% 0.0206 274.04)"
+        ]
+      },
+      "accent-foreground": {
+        "role": "neutral",
+        "displayName": "Tinta de destaque",
+        "tonalRamp": [
+          "oklch(15.00% 0.1667 266.25)",
+          "oklch(26.43% 0.1667 266.25)",
+          "oklch(37.86% 0.1667 266.25)",
+          "oklch(49.29% 0.1667 266.25)",
+          "oklch(60.71% 0.1667 266.25)",
+          "oklch(72.14% 0.1667 266.25)",
+          "oklch(83.57% 0.1667 266.25)",
+          "oklch(95.00% 0.1667 266.25)"
+        ]
+      },
+      "destructive": {
+        "role": "neutral",
+        "displayName": "Vermelho de revis?o",
+        "tonalRamp": [
+          "oklch(15.00% 0.1716 21.00)",
+          "oklch(26.43% 0.1716 21.00)",
+          "oklch(37.86% 0.1716 21.00)",
+          "oklch(49.29% 0.1716 21.00)",
+          "oklch(60.71% 0.1716 21.00)",
+          "oklch(72.14% 0.1716 21.00)",
+          "oklch(83.57% 0.1716 21.00)",
+          "oklch(95.00% 0.1716 21.00)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Linha de grade",
+        "tonalRamp": [
+          "oklch(15.00% 0.0139 258.35)",
+          "oklch(26.43% 0.0139 258.35)",
+          "oklch(37.86% 0.0139 258.35)",
+          "oklch(49.29% 0.0139 258.35)",
+          "oklch(60.71% 0.0139 258.35)",
+          "oklch(72.14% 0.0139 258.35)",
+          "oklch(83.57% 0.0139 258.35)",
+          "oklch(95.00% 0.0139 258.35)"
+        ]
+      },
+      "input": {
+        "role": "neutral",
+        "displayName": "Contorno de campo",
+        "tonalRamp": [
+          "oklch(15.00% 0.0362 260.98)",
+          "oklch(26.43% 0.0362 260.98)",
+          "oklch(37.86% 0.0362 260.98)",
+          "oklch(49.29% 0.0362 260.98)",
+          "oklch(60.71% 0.0362 260.98)",
+          "oklch(72.14% 0.0362 260.98)",
+          "oklch(83.57% 0.0362 260.98)",
+          "oklch(95.00% 0.0362 260.98)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "T?tulo editorial",
+        "purpose": "Hero: tamanho fluido na base; 3.75rem em 640px e 4.5rem em 1024px."
+      },
+      "body": {
+        "displayName": "Texto explicativo",
+        "purpose": "Leitura confort?vel; 1.125rem e entrelinha 2rem a partir de 640px."
+      },
+      "code": {
+        "displayName": "C?digo de produto",
+        "purpose": "SKUs e c?digos preservam legibilidade monoespa?ada."
+      }
+    },
+    "shadows": [
+      {
+        "name": "input-xs",
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "purpose": "Sombra m?nima observada no componente Input."
+      },
+      {
+        "name": "card-outline",
+        "value": "0 0 0 1px rgb(23 43 77 / 0.1)",
+        "purpose": "Contorno do Card, sem eleva??o expressiva."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-transition",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Transi??es padr?o de estado dos componentes Tailwind."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "Dura??o de transi??es/anima??es com prefers-reduced-motion: reduce; rolagem volta a auto."
+      },
+      {
+        "name": "pressed-button",
+        "value": "translateY(1px)",
+        "purpose": "Resposta do bot?o pressionado; n?o aplicada a gatilhos com popup."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "A??o principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Variante real do componente Button; amostra visual independente da aplica??o.",
+      "html": "<button class=\"ds-button-primary\">Revisar dados</button>",
+      "css": ".ds-button-primary{font-family:var(--font-manrope),Arial,Helvetica,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 12px;border:1px solid transparent;border-radius:var(--radius);font-size:14px;font-weight:500;line-height:20px;text-decoration:none;cursor:pointer;transition:background-color 150ms,transform 150ms;background:var(--primary);color:var(--primary-foreground);}.ds-button-primary:hover{background:color-mix(in oklab,var(--primary) 90%,transparent);}.ds-button-primary:focus-visible{outline:3px solid var(--ring);outline-offset:4px;}.ds-button-primary:active{transform:translateY(1px)}.ds-button-primary:disabled{opacity:.5;pointer-events:none}@media(prefers-reduced-motion:reduce){.ds-button-primary{transition-duration:.01ms}}"
+    },
+    {
+      "name": "A??o outline",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Variante real do componente Button; amostra visual independente da aplica??o.",
+      "html": "<button class=\"ds-button-outline\">Ver exemplo</button>",
+      "css": ".ds-button-outline{font-family:var(--font-manrope),Arial,Helvetica,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 12px;border:1px solid transparent;border-radius:var(--radius);font-size:14px;font-weight:500;line-height:20px;text-decoration:none;cursor:pointer;transition:background-color 150ms,transform 150ms;background:var(--background);color:var(--foreground);border-color:var(--border);}.ds-button-outline:hover{background:var(--muted);}.ds-button-outline:focus-visible{outline:3px solid var(--ring);outline-offset:4px;}.ds-button-outline:active{transform:translateY(1px)}.ds-button-outline:disabled{opacity:.5;pointer-events:none}@media(prefers-reduced-motion:reduce){.ds-button-outline{transition-duration:.01ms}}"
+    },
+    {
+      "name": "A??o secondary",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Variante real do componente Button; amostra visual independente da aplica??o.",
+      "html": "<button class=\"ds-button-secondary\">Exportar c?pia</button>",
+      "css": ".ds-button-secondary{font-family:var(--font-manrope),Arial,Helvetica,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 12px;border:1px solid transparent;border-radius:var(--radius);font-size:14px;font-weight:500;line-height:20px;text-decoration:none;cursor:pointer;transition:background-color 150ms,transform 150ms;background:var(--secondary);color:var(--secondary-foreground);}.ds-button-secondary:hover{background:color-mix(in oklch,var(--secondary),var(--foreground) 5%);}.ds-button-secondary:focus-visible{outline:3px solid var(--ring);outline-offset:4px;}.ds-button-secondary:active{transform:translateY(1px)}.ds-button-secondary:disabled{opacity:.5;pointer-events:none}@media(prefers-reduced-motion:reduce){.ds-button-secondary{transition-duration:.01ms}}"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo nativo com foco, placeholder e estado inv?lido.",
+      "html": "<label class=\"ds-field-label\" for=\"ds-product\">Descri??o do produto</label><input class=\"ds-input\" id=\"ds-product\" placeholder=\"Ex.: Camiseta b?sica\">",
+      "css": ".ds-field-label{font-family:var(--font-manrope),Arial,Helvetica,sans-serif;display:block;margin-bottom:8px;color:var(--foreground);font-size:14px}.ds-input{font-family:var(--font-manrope),Arial,Helvetica,sans-serif;height:44px;width:100%;min-width:0;padding:8px 12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--background);color:var(--foreground);font-size:14px;box-shadow:0 1px 2px 0 rgb(0 0 0 / .05);transition:color 150ms,box-shadow 150ms}.ds-input::placeholder{color:var(--muted-foreground)}.ds-input:focus-visible{outline:none;border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 50%,transparent)}.ds-input[aria-invalid=true]{border-color:var(--destructive);box-shadow:0 0 0 3px color-mix(in oklab,var(--destructive) 20%,transparent)}.ds-input:disabled{opacity:.5;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-input{transition-duration:.01ms}}"
+    },
+    {
+      "name": "Etiqueta de contexto",
+      "kind": "chip",
+      "refersTo": "badge-secondary",
+      "description": "Etiqueta informativa da amostra; n?o representa uma a??o.",
+      "html": "<span class=\"ds-badge\">Amostra fict?cia</span>",
+      "css": ".ds-badge{font-family:var(--font-manrope),Arial,Helvetica,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:20px;padding:2px 8px;border:1px solid transparent;border-radius:32px;background:var(--secondary);color:var(--secondary-foreground);font-size:12px;font-weight:500;line-height:16px;white-space:nowrap}"
+    },
+    {
+      "name": "Card de trabalho",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Superf?cie branca de agrupamento com contorno discreto e t?tulo Manrope.",
+      "html": "<section class=\"ds-card\"><h3 class=\"ds-card-title\">Revis?o da planilha</h3><p class=\"ds-card-body\">Confira os apontamentos antes de exportar sua c?pia.</p></section>",
+      "css": ".ds-card{font-family:var(--font-manrope),Arial,Helvetica,sans-serif;display:flex;flex-direction:column;gap:16px;padding:16px;border-radius:calc(var(--radius)*1.4);background:var(--card);color:var(--card-foreground);box-shadow:0 0 0 1px color-mix(in oklab,var(--foreground) 10%,transparent)}.ds-card-title{margin:0;font-size:18px;font-weight:700;line-height:1.375;letter-spacing:-.025em}.ds-card-body{margin:0;font-size:14px;line-height:20px;color:var(--muted-foreground)}"
+    },
+    {
+      "name": "Navega??o textual",
+      "kind": "nav",
+      "description": "Destinos da p?gina, com quebra de linha e foco vis?vel.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Amostra de navega??o\"><a href=\"#demonstracao\">Ver exemplo</a><a href=\"#importar-csv\">Preparar planilha</a></nav>",
+      "css": ".ds-nav{font-family:var(--font-manrope),Arial,Helvetica,sans-serif;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;font-weight:600;line-height:20px}.ds-nav a{display:inline-flex;align-items:center;min-height:36px;padding:8px 0;border-radius:calc(var(--radius)*.6);color:var(--foreground);text-decoration:none;text-underline-offset:4px}.ds-nav a:hover{color:var(--primary);text-decoration:underline}.ds-nav a:focus-visible{outline:3px solid var(--ring);outline-offset:4px;}"
+    },
+    {
+      "name": "Amostra de planilha",
+      "kind": "custom",
+      "description": "Exemplo fict?cio com apontamento textual; tabela tem rolagem interna.",
+      "html": "<div class=\"ds-sheet\"><div class=\"ds-sheet-scroll\" role=\"region\" tabindex=\"0\" aria-label=\"Amostra fict?cia de produtos\"><table><thead><tr><th scope=\"col\">SKU</th><th scope=\"col\">Descri??o</th><th scope=\"col\">O que revisar</th></tr></thead><tbody><tr><td class=\"ds-sheet-code\">0012</td><td>Camiseta b?sica</td><td><span class=\"ds-sheet-error\">SKU repetido</span></td></tr></tbody></table></div></div>",
+      "css": ".ds-sheet{font-family:var(--font-manrope),Arial,Helvetica,sans-serif;overflow:hidden;border:1px solid var(--border);border-radius:calc(var(--radius)*1.4);background:var(--card);color:var(--foreground)}.ds-sheet-scroll{overflow-x:auto}.ds-sheet-scroll:focus-visible{outline:none;box-shadow:inset 0 0 0 3px color-mix(in oklab,var(--ring) 50%,transparent)}.ds-sheet table{width:100%;min-width:480px;border-collapse:collapse;font-size:14px;line-height:20px}.ds-sheet th,.ds-sheet td{padding:14px 20px;text-align:left;white-space:nowrap}.ds-sheet th{background:var(--muted);font-weight:500}.ds-sheet tr{border-bottom:1px solid var(--border)}.ds-sheet tbody tr:last-child{border-bottom:0}.ds-sheet tbody tr:hover{background:color-mix(in oklab,var(--muted) 50%,transparent)}.ds-sheet-code{font-family:SFMono-Regular,Consolas,monospace}.ds-sheet-error{display:inline-flex;padding:2px 8px;border-radius:32px;background:color-mix(in oklab,var(--destructive) 10%,transparent);color:var(--destructive);font-size:12px;font-weight:500}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Catálogo de mercadorias",
+    "overview": "Uma interface clara de conferência: tinta azul profunda, papel frio e alinhamentos editoriais dão estrutura às linhas e colunas. O azul de ação identifica os próximos passos; pequenos sinais de lima ajudam a reconhecer contexto e sequência. A leitura dos dados tem prioridade sobre o ornamento.\n\nA mesma linguagem conecta apresentação pública e área de trabalho. A marca reúne linhas de catálogo que terminam em uma seta; a tipografia local mantém continuidade entre títulos amplos, controles e revisão. Esta documentação registra a implementação, sem alegar fidelidade a um comp aprovado ou auditoria integral de acessibilidade.",
+    "keyCharacteristics": [
+      "Papel claro, superfícies brancas e tinta azul profunda.",
+      "Títulos fortes, linguagem direta e dados tabulares.",
+      "Lima pontual, ações azuis e problemas acompanhados de texto.",
+      "Profundidade discreta, bordas suaves e reflow com rolagem interna das tabelas."
+    ],
+    "rules": [
+      {
+        "name": "The Contrast Rule",
+        "body": "Use tinta escura sobre lima; reserve branco sobre azul para ações principais. Não dependa somente da cor para comunicar um problema.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "**Do** reutilizar tokens semânticos para conectar apresentação e área de trabalho.",
+      "**Do** preservar texto de erro, foco visível, navegação por teclado e rolagem interna das tabelas.",
+      "**Do** manter fontes e símbolo locais e identificar dados fictícios.",
+      "**Do** usar lima com tinta escura e azul para os próximos passos."
+    ],
+    "donts": [
+      "**Don't** transformar cores em única explicação de estado.",
+      "**Don't** acrescentar métricas, garantias de ERP ou selos de conformidade sem evidência.",
+      "**Don't** substituir a prova do produto por brilhos, gradientes ou ornamentos genéricos na apresentação atual.",
+      "**Don't** tratar esta documentação como comprovação de auditoria WCAG ou de fidelidade a uma imagem aprovada."
+    ]
+  }
+}

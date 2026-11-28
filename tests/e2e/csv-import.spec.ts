@@ -15,12 +15,20 @@ test("lê CSV local e mostra valores como texto", async ({ page }) => {
   await expect(page.locator("#csv-import-status")).toContainText(
     "Leitura concluída. 3 registros e 3 colunas.",
   )
-  await expect(page.getByRole("table")).toBeVisible()
-  await expect(page.getByRole("table")).toContainText("Café, torrado")
-  await expect(page.getByRole("table")).toContainText("Chá preto")
-  await expect(page.getByRole("table")).toContainText("folhas soltas")
-  await expect(page.getByRole("table")).toContainText("=1+1")
-  await expect(page.getByRole("table")).toContainText(
+  await expect(page.locator("#importar-csv").getByRole("table")).toBeVisible()
+  await expect(page.locator("#importar-csv").getByRole("table")).toContainText(
+    "Café, torrado",
+  )
+  await expect(page.locator("#importar-csv").getByRole("table")).toContainText(
+    "Chá preto",
+  )
+  await expect(page.locator("#importar-csv").getByRole("table")).toContainText(
+    "folhas soltas",
+  )
+  await expect(page.locator("#importar-csv").getByRole("table")).toContainText(
+    "=1+1",
+  )
+  await expect(page.locator("#importar-csv").getByRole("table")).toContainText(
     '=HYPERLINK("https://example.invalid")',
   )
 
@@ -29,7 +37,9 @@ test("lê CSV local e mostra valores como texto", async ({ page }) => {
     mimeType: "text/csv",
     buffer: Buffer.from("\uFEFFSKU,Produto\nBOM-01,Café"),
   })
-  await expect(page.getByRole("columnheader", { name: "SKU" })).toBeVisible()
+  await expect(
+    page.locator("#importar-csv").getByRole("columnheader", { name: "SKU" }),
+  ).toBeVisible()
 
   const requestsAfterSelection = requests.slice(requestCountBeforeSelection)
   expect(
@@ -72,7 +82,7 @@ test("rejeita arquivo vazio, extensão não aceita e mais de 10 MiB", async ({
   await expect(page.locator("#importar-csv").getByRole("alert")).toContainText(
     "passa de 10 MiB",
   )
-  await expect(page.getByRole("table")).toHaveCount(0)
+  await expect(page.locator("#importar-csv").getByRole("table")).toHaveCount(0)
 
   await fileInput.setInputFiles({
     name: "sem-cabecalho.csv",
@@ -104,7 +114,7 @@ test("limita a prévia a 100 registros e informa o total", async ({ page }) => {
   await expect(page.locator("#csv-import-status")).toContainText(
     "Consulte todos os registros em páginas de até 100.",
   )
-  await expect(page.locator("tbody tr")).toHaveCount(100)
+  await expect(page.locator("#importar-csv tbody tr")).toHaveCount(100)
 })
 
 test("avisa sobre registros malformados e rejeita CSV com mais de 100 colunas", async ({
@@ -122,7 +132,7 @@ test("avisa sobre registros malformados e rejeita CSV com mais de 100 colunas", 
     "1 registro precisa de revisão",
   )
   await expect(page.getByText("Revise os registros sinalizados")).toBeVisible()
-  await expect(page.getByRole("table")).toBeVisible()
+  await expect(page.locator("#importar-csv").getByRole("table")).toBeVisible()
 
   const tooManyColumns = [
     Array.from({ length: 101 }, (_, index) => `Campo ${index + 1}`).join(","),
@@ -133,7 +143,7 @@ test("avisa sobre registros malformados e rejeita CSV com mais de 100 colunas", 
     mimeType: "text/csv",
     buffer: Buffer.from(tooManyColumns),
   })
-  await expect(page.getByRole("table")).toHaveCount(0)
+  await expect(page.locator("#importar-csv").getByRole("table")).toHaveCount(0)
   await expect(page.locator("#importar-csv").getByRole("alert")).toContainText(
     "mais de 100 colunas",
   )
@@ -147,7 +157,7 @@ test("mantém rolagem horizontal dentro da tabela em viewport mobile", async ({
   await page
     .getByLabel("Arquivo CSV ou XLSX", { exact: true })
     .setInputFiles("tests/fixtures/produtos.csv")
-  await expect(page.getByRole("table")).toBeVisible()
+  await expect(page.locator("#importar-csv").getByRole("table")).toBeVisible()
 
   const dimensions = await page.evaluate(() => {
     const region = document.querySelector<HTMLElement>(
@@ -173,14 +183,16 @@ test("troca arquivo sem mostrar dados anteriores e permite limpar", async ({
   await page.goto("/#importar-csv")
 
   await fileInput.setInputFiles("tests/fixtures/produtos.csv")
-  await expect(page.getByRole("table")).toContainText("Café, torrado")
+  await expect(page.locator("#importar-csv").getByRole("table")).toContainText(
+    "Café, torrado",
+  )
 
   await fileInput.setInputFiles({
     name: "invalido.xlsx",
     mimeType: "text/csv",
     buffer: Buffer.from("SKU,Nome\n1,Café"),
   })
-  await expect(page.getByRole("table")).toHaveCount(0)
+  await expect(page.locator("#importar-csv").getByRole("table")).toHaveCount(0)
   await expect(page.locator("#importar-csv").getByRole("alert")).toBeVisible()
 
   await page.getByRole("button", { name: "Limpar arquivo" }).click()

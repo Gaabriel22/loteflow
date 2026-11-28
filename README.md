@@ -128,6 +128,14 @@ O download usa UTF-8 com BOM e ponto e vírgula. Células potencialmente interpr
 
 Os componentes locais foram gerados com shadcn CLI; o código está versionado em `src/components/ui/`. Pagination usa a composição oficial com botões nativos para mudar dados locais. O CLI não fica como dependência instalada, pois não é necessário para executar a aplicação.
 
+## Identidade visual
+
+O LoteFlow usa símbolo vetorial próprio de linhas em fluxo, azul profundo, destaque lima e Manrope variável hospedada localmente. O favicon SVG acompanha a marca. Logo e fonte não dependem de chamadas externas; a fonte conserva sua licença OFL em `src/app/fonts/OFL.txt`.
+
+A landing mostra uma amostra fictícia e oferece acesso direto ao arquivo e à demonstração. A área de revisão compartilha tokens semânticos e componentes shadcn, com texto de instrução limitado a 75ch e tabelas com rolagem própria. Link de salto, foco, movimento reduzido e reflow fazem parte da apresentação.
+
+Consulte [o sistema visual](DESIGN.md) para cores, tipografia, composição e componentes, e [o contexto do produto](PRODUCT.md) para público, escopo e limites. A publicação na Cloudflare continua em uma change posterior.
+
 ## Baseline inicial
 
 Build de produção em 2026-11-09: rota `/` estática; `.next/static` gerou 12 arquivos, com 578.645 bytes de JavaScript e 620.603 bytes totais sem compressão. Valores descrevem artefatos locais deste build; não são metas nem estimam o tamanho transferido pela rede. Recalcule após mudanças no shell ou nas dependências.

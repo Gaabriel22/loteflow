@@ -57,6 +57,10 @@ test("página inicial informa o estado do produto em telas desktop e mobile", as
 
   await page.keyboard.press("Tab")
   await expect(
+    page.getByRole("link", { name: "Pular para o conteúdo" }),
+  ).toBeFocused()
+  await page.keyboard.press("Tab")
+  await expect(
     page.getByRole("link", { name: "LoteFlow, página inicial" }),
   ).toBeFocused()
   await expect

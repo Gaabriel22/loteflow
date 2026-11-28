@@ -22,7 +22,7 @@ test("aceita 20.000 registros, mantém prévia de 100 e rejeita 20.001 sem resul
   await expect(page.locator("#csv-import-status")).toContainText(
     "20.000 registros e 3 colunas",
   )
-  await expect(page.locator("tbody tr")).toHaveCount(100)
+  await expect(page.locator("#importar-csv tbody tr")).toHaveCount(100)
   await expect(
     page.getByText(
       "Edição, análise e relatório cobrem todos os registros deste arquivo.",
@@ -39,7 +39,7 @@ test("aceita 20.000 registros, mantém prévia de 100 e rejeita 20.001 sem resul
   await expect(page.locator("#importar-csv").getByRole("alert")).toContainText(
     "mais de 20.000 registros",
   )
-  await expect(page.getByRole("table")).toHaveCount(0)
+  await expect(page.locator("#importar-csv").getByRole("table")).toHaveCount(0)
   await expect(file).toBeEnabled()
   expect(sent).toEqual([])
 })
@@ -65,15 +65,19 @@ test("cancela Worker por teclado e permite nova seleção sem resultado atrasado
     "Leitura cancelada",
   )
   await expect(file).toBeFocused()
-  await expect(page.getByRole("table")).toHaveCount(0)
+  await expect(page.locator("#importar-csv").getByRole("table")).toHaveCount(0)
   await page.unrouteAll({ behavior: "wait" })
   await file.setInputFiles({
     name: "novo.csv",
     mimeType: "text/csv",
     buffer: Buffer.from("SKU,Nome\nNOVO,Produto novo"),
   })
-  await expect(page.getByRole("table")).toContainText("NOVO")
-  await expect(page.getByRole("table")).not.toContainText("Café, torrado")
+  await expect(page.locator("#importar-csv").getByRole("table")).toContainText(
+    "NOVO",
+  )
+  await expect(
+    page.locator("#importar-csv").getByRole("table"),
+  ).not.toContainText("Café, torrado")
 })
 
 test("preserva linhas vazias explícitas sem criar registro pelo terminador final", async ({
@@ -89,7 +93,7 @@ test("preserva linhas vazias explícitas sem criar registro pelo terminador fina
   await expect(page.locator("#csv-import-status")).toContainText(
     "2 registros e 2 colunas",
   )
-  await expect(page.locator("tbody tr")).toHaveCount(2)
+  await expect(page.locator("#importar-csv tbody tr")).toHaveCount(2)
   await file.setInputFiles({
     name: "final.csv",
     mimeType: "text/csv",
@@ -98,5 +102,5 @@ test("preserva linhas vazias explícitas sem criar registro pelo terminador fina
   await expect(page.locator("#csv-import-status")).toContainText(
     "1 registro e 2 colunas",
   )
-  await expect(page.locator("tbody tr")).toHaveCount(1)
+  await expect(page.locator("#importar-csv tbody tr")).toHaveCount(1)
 })

@@ -50,11 +50,8 @@ export function SampleDemo() {
     >
       <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
         <div className="max-w-md">
-          <p className="text-sm font-semibold tracking-wide text-primary">
-            Demonstração local
-          </p>
           <h2
-            className="mt-3 font-serif text-3xl leading-tight font-medium tracking-tight text-foreground sm:text-4xl"
+            className="font-heading text-3xl leading-tight font-bold tracking-tight text-foreground sm:text-4xl"
             id="demo-title"
           >
             Veja problemas antes de preparar a planilha.
@@ -81,9 +78,9 @@ export function SampleDemo() {
           </p>
         </div>
 
-        <Card className="border-primary/15 shadow-sm">
+        <Card className="border-border shadow-none">
           <CardHeader className="border-b border-border/70">
-            <CardTitle className="font-serif text-xl font-medium tracking-tight">
+            <CardTitle className="font-heading text-xl font-bold tracking-tight">
               Resultado da demonstração
             </CardTitle>
             <CardDescription className="leading-6">

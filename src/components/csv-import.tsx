@@ -11,6 +11,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
+import { Field, FieldLabel, FieldDescription } from "@/components/ui/field"
 import { CsvColumnMapping } from "@/components/csv-column-mapping"
 import { XlsxSheetPicker } from "@/components/xlsx-sheet-picker"
 import { parseXlsxFile } from "@/lib/parsers/xlsx"
@@ -371,15 +372,12 @@ export function CsvImport() {
   return (
     <section
       aria-labelledby="csv-import-title"
-      className="border-t border-border py-14 sm:py-20"
+      className="workspace border-t border-border py-14 sm:py-20"
       id="importar-csv"
     >
-      <div className="mx-auto max-w-4xl">
-        <p className="text-sm font-semibold tracking-wide text-primary">
-          Prévia local
-        </p>
+      <div className="mx-auto min-w-0">
         <h2
-          className="mt-3 font-serif text-3xl leading-tight font-medium tracking-tight text-foreground sm:text-4xl"
+          className="max-w-4xl font-heading text-3xl leading-tight font-bold tracking-tight text-foreground sm:text-4xl"
           id="csv-import-title"
         >
           Consulte seu arquivo CSV ou XLSX antes de preparar a planilha.
@@ -390,9 +388,9 @@ export function CsvImport() {
           Bling é experimental e parcial.
         </p>
 
-        <Card className="mt-8 border-primary/15 shadow-sm">
+        <Card className="mt-8 border-border shadow-none">
           <CardHeader className="border-b border-border/70">
-            <CardTitle className="font-serif text-xl font-medium tracking-tight">
+            <CardTitle className="font-heading text-xl font-bold tracking-tight">
               Abrir arquivo CSV ou XLSX
             </CardTitle>
             <CardDescription className="leading-6">
@@ -402,13 +400,13 @@ export function CsvImport() {
             </CardDescription>
           </CardHeader>
           <CardContent className="grid min-w-0 gap-5 pt-5">
-            <div className="grid gap-2">
-              <label
+            <Field>
+              <FieldLabel
                 className="text-sm font-medium text-foreground"
                 htmlFor="csv-file"
               >
                 Arquivo CSV ou XLSX
-              </label>
+              </FieldLabel>
               <Input
                 accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
                 aria-describedby="csv-file-help"
@@ -418,7 +416,7 @@ export function CsvImport() {
                 ref={fileInput}
                 type="file"
               />
-              <p
+              <FieldDescription
                 className="text-sm leading-6 text-muted-foreground"
                 id="csv-file-help"
               >
@@ -428,8 +426,8 @@ export function CsvImport() {
                 zeros presentes no texto ou formato da célula; dígitos já
                 perdidos na planilha não podem ser recuperados. Datas usam texto
                 formatado. XLS e XLSM não são aceitos.
-              </p>
-            </div>
+              </FieldDescription>
+            </Field>
 
             {selectedFileName && (
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-muted/40 p-3">
