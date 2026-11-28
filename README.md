@@ -74,7 +74,17 @@ A normalização troca apenas ponto/vírgula de números simples, sem arredondam
 
 Remover vazios verifica todas as colunas atuais, incluindo não mapeadas e excedentes em linhas irregulares. Os sobreviventes mantêm ordem, edições e linha física/de aba de origem. Os números de registro e totais do relatório passam a descrever a cópia atual. A prévia original continua intacta.
 
-**Desfazer último lote** recupera o snapshot anterior ao lote, incluindo edições manuais anteriores. Nova edição manual ou outro lote substitui essa possibilidade; **Restaurar todas as alterações** sempre recupera valores e registros originais. Aplicar/desfazer lote reinicia filtros/páginas dos resultados e cancela relatório anterior em geração. Edição individual mantém filtros. Tudo fica em memória; a exportação do arquivo de produtos corrigido pertence à próxima etapa.
+**Desfazer último lote** recupera o snapshot anterior ao lote, incluindo edições manuais anteriores. Nova edição manual ou outro lote substitui essa possibilidade; **Restaurar todas as alterações** sempre recupera valores e registros originais. Aplicar/desfazer lote reinicia filtros/páginas dos resultados e cancela relatório anterior em geração. Edição individual mantém filtros. Tudo fica em memória; a exportação completa dos dados atuais é feita em uma ação separada, descrita abaixo.
+
+## Exportar dados da cópia de trabalho
+
+Use **Preparar CSV dos dados** para gerar a saída integral em Worker. Não exige mapeamento ou apontamentos: inclui todos os registros sobreviventes, todas as colunas e as edições/remoções confirmadas. Página e filtros não limitam a saída. A conferência permite selecionar qualquer coluna e paginar até 100 registros, mostrando original, cópia atual e valor protegido, inclusive cabeçalho. Linhas irregulares mantêm largura natural; só uma edição em coluna ausente pode estendê-las até a posição editada.
+
+Antes do download, autorize a proteção indicada. Cabeçalhos e células iniciados por sinais de fórmula ASCII/fullwidth, inclusive após espaços/controles, e controles iniciais recebem apóstrofo somente na saída. Isso também pode afetar códigos e números negativos. A prévia informa as células afetadas e a quantidade total; nenhum valor da cópia muda por causa da proteção. Não há estratégia universal para todos os programas, salvar e reabrir CSV ou importações: confira no destino.
+
+**Baixar CSV dos dados** inicia `loteflow-dados.csv`: UTF-8/BOM, ponto e vírgula, CRLF e todas as células entre aspas. Cabeçalhos repetidos/vazios, zeros, precisão decimal textual, células vazias e colunas excedentes são preservados, exceto a proteção autorizada. A saída não reproduz bytes, codificação ou delimitador original. Planilhas podem inferir tipos e remover zeros ao abrir o CSV. XLSX exporta somente valores atuais da aba aberta, sem estilos ou outras abas; não é um arquivo XLSX nem layout validado para ERP. Zero registros permite CSV só com cabeçalho.
+
+Preparação pode ser cancelada ou descartada. Edição, restauração, lote, remapeamento, perfil, obrigatoriedade, arquivo ou aba invalidam CSV/consentimento anteriores. Limite de saída: 64 MiB; falhas não baixam conteúdo parcial. Worker é encerrado ao concluir, cancelar ou falhar; Object URL é revogada após solicitar download. Tudo permanece local, sem persistência ou envio. O relatório de apontamentos mantém nome e ação próprios.
 
 ## Validações genéricas e localização
 
@@ -120,6 +130,6 @@ Metadados, Open Graph, robots e sitemap descrevem apenas a página pública atua
 
 ## Limites desta fundação
 
-O mapeamento e a edição manual são temporários no navegador. A revisão e o relatório cobrem todo o CSV ou a aba XLSX aberta. O perfil Bling é experimental e parcial. Não há detecção automática, validação completa de ERP, exportação completa de produtos ou promessa de compatibilidade. A auditoria axe não comprova conformidade WCAG 2.2 AA; ela complementa testes por teclado e revisão manual.
+O mapeamento e a edição manual são temporários no navegador. A revisão e o relatório cobrem todo o CSV ou a aba XLSX aberta. O perfil Bling é experimental e parcial. Há exportação CSV completa da cópia atual. Não há detecção automática, validação completa de ERP, exportação XLSX, divisão em lotes ou promessa de compatibilidade. A auditoria axe não comprova conformidade WCAG 2.2 AA; ela complementa testes por teclado e revisão manual.
 
 A hospedagem prevista é Cloudflare. A etapa de publicação verificará build, headers/CSP, módulos Worker e domínio no ambiente real, conforme o [roadmap](docs/ROADMAP.md#hospedagem-na-cloudflare).

@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from "react"
 import { BatchCorrections } from "@/components/batch-corrections"
+import { CsvDataExportPanel } from "@/components/csv-data-export"
 import {
   createWorkingCopy,
   projectWorkingCopy,
@@ -502,6 +503,11 @@ export function CsvColumnMapping({ preview }: { preview: CsvPreview }) {
           Escolha ao menos uma coluna para ver a prévia organizada.
         </p>
       )}
+      <CsvDataExportPanel
+        key={`data-export:${sessionKey}`}
+        document={preview}
+        copy={copy}
+      />
       {(mappedPreview.fields.length > 0 ||
         headerFindings.length > 0 ||
         profileId === "bling-simple") && (

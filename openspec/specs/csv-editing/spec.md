@@ -61,7 +61,7 @@ A aplicação MUST permitir restaurar o valor original de uma célula alterada e
 - **THEN** alterações e mapeamentos anteriores desaparecem junto com a prévia anterior
 
 ### Requirement: Manter edição local, acessível e responsiva
-Alterações MUST existir apenas na memória da página e MUST NOT ser enviadas ou persistidas automaticamente. Valores atuais MAY integrar o relatório local de apontamentos quando a pessoa solicitar explicitamente o download após consultar seu escopo e política de proteção. A aplicação MUST NOT oferecer exportação completa do arquivo corrigido nesta etapa. A edição MUST ser operável por teclado e toque, anunciar mudanças de estado sem mover foco e manter a página sem overflow horizontal em viewports estreitos. Rolagem horizontal de tabelas MUST permanecer restrita à tabela.
+Alterações MUST existir apenas na memória da página e MUST NOT ser enviadas ou persistidas automaticamente. Valores atuais MAY integrar o relatório local de apontamentos quando a pessoa solicitar explicitamente o download após consultar seu escopo e política de proteção. A aplicação MUST oferecer exportação CSV completa da cópia atual somente mediante solicitação explícita, conferência de escopo e autorização da política de proteção; esse download MUST permanecer separado do relatório de apontamentos. A edição MUST ser operável por teclado e toque, anunciar mudanças de estado sem mover foco e manter a página sem overflow horizontal em viewports estreitos. Rolagem horizontal de tabelas MUST permanecer restrita à tabela.
 
 #### Scenario: Editar e restaurar por teclado
 - **WHEN** a pessoa navega por teclado pelos campos de edição e ações de restauração

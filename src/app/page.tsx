@@ -12,7 +12,7 @@ import { SampleDemo } from "@/components/sample-demo"
 export default function Home() {
   return (
     <>
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-6 sm:px-8">
+      <header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 sm:px-8">
         <a
           aria-label="LoteFlow, página inicial"
           className="text-lg font-semibold tracking-tight"
