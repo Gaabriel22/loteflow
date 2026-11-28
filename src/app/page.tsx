@@ -8,6 +8,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { SampleDemo } from "@/components/sample-demo"
+import { PremiumInterest } from "@/components/premium-interest"
 
 export default function Home() {
   return (
@@ -117,6 +118,7 @@ export default function Home() {
 
         <SampleDemo />
         <CsvImport />
+        <PremiumInterest />
 
         <section
           aria-labelledby="privacy-title"

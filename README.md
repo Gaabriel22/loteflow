@@ -98,6 +98,12 @@ Toda preparação ocorre em Worker cancelável. Soma dos CSVs e ZIP final têm l
 
 O componente de composição da revisão foi separado de seus seletores (`csv-column-fields.tsx`), tabela paginada (`mapped-csv-preview-table.tsx`) e ciclo de edição/restauração (`use-csv-working-copy.ts`). Perfil, obrigatoriedade, paginação, foco e regras de invalidação permanecem nos contratos existentes.
 
+## Interesse em uma possível versão premium
+
+A seção **Tem interesse em uma possível versão premium?** apresenta uma ideia em avaliação, sem plano pago, preço ou data definidos. **Tenho interesse** abre uma mensagem editável no aplicativo de e-mail do visitante para `gabrielvieira2205@gmail.com`, endereço público autorizado pelo responsável. O visitante decide se deseja enviar; se o aplicativo não abrir, pode copiar o endereço e escrever manualmente.
+
+Assunto e corpo são fixos. Arquivo, células, edições e parâmetros da página não entram na mensagem. O site não coleta o contato, registra cliques ou confirma envio/recebimento. O envio voluntário depende do aplicativo e do provedor de e-mail do visitante. Não há cadastro, assinatura ou cobrança.
+
 ## Validações genéricas e localização
 
 Em **Campos obrigatórios**, use os checkboxes para exigir preenchimento dos campos mapeados. Descrição, Preço e Estoque são obrigatórios por padrão; SKU e GTIN, opcionais. Campos opcionais vazios não recebem erro de formato, mas valores preenchidos continuam sendo validados. Se todos os campos mapeados estiverem vazios, a linha gera somente um Aviso. A seleção permanece ao editar, restaurar, paginar ou remapear; trocar arquivo/aba restaura o padrão. Isso não altera células nem define regras de ERP.
