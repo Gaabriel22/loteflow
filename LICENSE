@@ -1,0 +1,22 @@
+LoteFlow — código proprietário
+
+Copyright (c) 2026 Gabriel Amaral. Todos os direitos reservados.
+
+Este aviso aplica-se ao código, à documentação e aos elementos visuais originais
+do LoteFlow cujos direitos pertençam ao titular acima. O projeto não é oferecido
+sob licença open source.
+
+Não é concedida licença para usar, copiar, modificar, reproduzir, distribuir,
+sublicenciar, comercializar ou criar obras derivadas desses materiais, no todo
+ou em parte, sem autorização prévia e expressa por escrito do titular.
+
+Permanecem ressalvadas as permissões decorrentes da legislação aplicável e dos
+Termos de Serviço do GitHub, inclusive visualização e fork dentro da plataforma.
+A disponibilização pública do repositório não concede autorização geral para
+reutilizar o código próprio do projeto.
+
+Dependências, componentes, fontes e outros materiais de terceiros permanecem
+regidos por suas respectivas licenças e avisos de autoria. As restrições deste
+arquivo não substituem nem limitam os direitos concedidos por essas licenças.
+Consulte public/third-party-notices.txt, src/app/fonts/OFL.txt e os avisos dos
+respectivos componentes e pacotes.
