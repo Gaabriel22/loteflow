@@ -4,6 +4,8 @@
 
 Prepare planilhas de produtos antes de importar: encontre inconsistências, revise uma cópia e exporte os dados com as alterações que você confirmou.
 
+**[Abrir o LoteFlow](https://loteflow.gaabriel22.workers.dev/)**
+
 Uma planilha pode parecer pronta e ainda conter SKU repetido, GTIN inválido ou números ambíguos. O LoteFlow dá ao lojista uma etapa de conferência antes da importação, com localização dos problemas e preservação dos dados originais. O processamento acontece no navegador: a aplicação não envia planilhas a servidores.
 
 > **Código proprietário — todos os direitos reservados.** A disponibilidade deste repositório não autoriza reutilizar o código próprio do projeto. Consulte os [termos de uso do código](LICENSE).
@@ -108,7 +110,7 @@ A separação segue responsabilidades para que mudanças de interface não reesc
 
 ## Estado do projeto
 
-O MVP implementa importação, revisão, correções, relatórios e exportações locais. Identidade visual e preparação técnica para Cloudflare estão concluídas. **Publicação remota e endereço público continuam pendentes**; preview local e dry-run não comprovam TLS ou entrega no destino real.
+O MVP está [publicado na Cloudflare](https://loteflow.gaabriel22.workers.dev/), com importação, revisão, correções, relatórios e exportações locais. A primeira publicação foi verificada em 29/11/2026: 100 testes E2E passaram no destino real, em Chromium, Firefox e WebKit, incluindo CSP, MIME, cache, 404 e fluxos com arquivos fictícios. Canonical, sitemap e robots usam a origem pública confirmada. Consulte o [registro da publicação](docs/PUBLICACAO.md#publicação-verificada) para versão e limites da revisão.
 
 A preparação registrou 209 testes unitários e 103 E2E em Chromium, Firefox e WebKit. A revisão cobre teclado, axe e reflow, mas não comprova conformidade total com WCAG 2.2 AA; zoom nativo de 200% permanece sem comprovação nessa revisão. Consulte as [evidências e limitações da entrega](openspec/changes/archive/2026-11-29-preparacao-publicacao/verification.md).
 

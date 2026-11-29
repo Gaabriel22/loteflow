@@ -2,6 +2,24 @@
 
 O LoteFlow usa **Workers Static Assets**, com arquivos gerados pelo Next.js em `out/`. Não há servidor Next, API, banco ou processamento de planilhas na Cloudflare. O navegador continua lendo e revisando os arquivos localmente.
 
+## Publicação verificada
+
+- Endereço de produção: **https://loteflow.gaabriel22.workers.dev/**.
+- Primeira publicação: 29/11/2026, Worker `loteflow`, na conta conectada pelo MCP Cloudflare.
+- Primeira versão: `d847ad12-574e-40d4-b226-f45e74a1ca79`, com 100% do tráfego no deployment `1f0b1e51-1c17-40fc-bd8d-4375d56a9dab`.
+- Versão atual após incluir o arquivo de verificação do Google: `d7fabc55-e90e-4920-be14-bfda698dc00c`, com 100% do tráfego no deployment `f0a57cb6-a27d-4f88-a64a-4c65ed6a2688`. A primeira versão permanece como referência de rollback; ela não contém o arquivo Google.
+- Build com `NEXT_PUBLIC_SITE_URL=https://loteflow.gaabriel22.workers.dev`; dry-run aprovado antes da publicação.
+- 100 testes E2E passaram no endereço público: 68 Chromium, 16 Firefox e 16 WebKit. Incluem CSV/XLSX, revisão, cancelamento, relatórios, exportações, teclado, axe, reflow, CSP efetiva, MIME, cache e 404.
+- O caso que exige ausência de domínio foi excluído da matriz remota, pois essa condição não representa produção. Canonical, sitemap e robots foram conferidos separadamente com a origem real.
+- Playwright MCP confirmou HTTPS, hidratação da demonstração, ausência de overflow em 390 pixels e console sem erros ou avisos no fluxo observado. Não houve comprovação de zoom nativo de 200%, auditoria completa com leitor de tela ou medição de Core Web Vitals de campo.
+- O arquivo fornecido pelo responsável, `/googlee8cdc4662d1521c5.html`, retornou 200 e o conteúdo exato de verificação após novo build e deploy. Isso comprova a entrega do arquivo, sem afirmar que a propriedade já foi validada no Google Search Console. Cinco testes adicionais passaram nessa versão: CSP/hidratação, 404, MIME/cache, importação CSV e fluxo XLSX com exportação.
+
+A publicação usou a API oficial pela conexão MCP: registro de manifesto, upload com token temporário restrito aos assets e criação da versão com `_headers` na configuração. Nenhum token de conta foi copiado para o projeto. O artefato continua sem módulo de aplicação no servidor, bindings ou observabilidade habilitada.
+
+Skills aplicadas: `cloudflare` para escolher Static Assets sem adaptador SSR; `cf-cli` para verificar o pacote por dry-run; `nextjs-best-practices` e guia local para gerar a página e metadata no build; `playwright-best-practices` para locators por papel e assertions com espera automática. `clean-code`, `solid` e `separation-of-concerns` orientaram separar upload temporário da aplicação. O CLI não autenticado foi usado somente no dry-run; as operações remotas usaram a conexão MCP disponível. Adaptadores SSR e conta temporária foram descartados porque o artefato é estático e a conta real está conectada. A busca inicial no MCP de documentação não trouxe resultados; a [documentação oficial de upload direto](https://developers.cloudflare.com/workers/static-assets/direct-upload/) e o schema da API forneceram o protocolo aplicado.
+
+O comando CLI de deploy descrito abaixo permanece uma alternativa para futuras publicações e exige autenticação própria. Mantenha a origem pública no ambiente de cada novo build para não remover canonical e URLs do sitemap.
+
 ## Preparar e conferir
 
 Use Node.js `^24.22.0` ou `^26.12.0` e npm 12.2.1. As ferramentas de desenvolvimento estão fixadas no lockfile: CLI oficial `cf` e Miniflare compatível. A aprovação do postinstall do `workerd` está restrita à versão revisada em `package.json`.
@@ -47,7 +65,7 @@ Não há HSTS com `includeSubDomains`/`preload` configurado pelo projeto. Essa e
 
 A autenticação do MCP Cloudflare é independente da autenticação do CLI `cf`. Se o MCP já estiver conectado, use suas ferramentas carregadas para conferir conta e destino; não é necessário copiar tokens para o terminal. Os comandos abaixo descrevem a alternativa pelo CLI. Ter um MCP configurado não garante que suas ferramentas já estejam disponíveis na execução atual do agente.
 
-O responsável ainda não possui domínio personalizado. O destino inicial previsto é `https://loteflow.<subdominio-da-conta>.workers.dev`; esse formato é explicativo, não um endereço publicado.
+O responsável ainda não possui domínio personalizado. O endereço público confirmado é `https://loteflow.gaabriel22.workers.dev`; use essa origem nos builds até que um domínio definitivo seja configurado.
 
 Faça login no terminal local, sem compartilhar tokens ou códigos de autenticação em commits:
 
