@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises"
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
-import { parse } from "papaparse"
+import Papa from "papaparse"
 import { utils, write } from "xlsx"
 
 async function mapField(page: Page, field: string, option: string) {
@@ -50,7 +50,7 @@ test("exporta avisos de cabeçalho sem registros nem mapeamento e filtra severid
     .getByRole("button", { name: "Baixar relatório CSV", exact: true })
     .click()
   const download = await pending
-  const rows = parse<Record<string, string>>(
+  const rows = Papa.parse<Record<string, string>>(
     await readFile((await download.path())!, "utf8"),
     { header: true, delimiter: ";" },
   ).data

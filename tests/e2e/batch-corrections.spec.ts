@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises"
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
-import { parse } from "papaparse"
+import Papa from "papaparse"
 import { utils, write } from "xlsx"
 
 async function uploadCsv(
@@ -159,7 +159,7 @@ test("confirma lote, preserva original e edições anteriores, desfaz e mantém 
     .getByRole("button", { name: "Baixar relatório CSV", exact: true })
     .click()
   const download = await pending
-  const report = parse<Record<string, string>>(
+  const report = Papa.parse<Record<string, string>>(
     await readFile((await download.path())!, "utf8"),
     { header: true, delimiter: ";" },
   ).data

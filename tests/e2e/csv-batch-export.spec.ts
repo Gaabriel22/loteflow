@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises"
 import { expect, test, type Page } from "@playwright/test"
 import AxeBuilder from "@axe-core/playwright"
 import { unzipSync, strFromU8 } from "fflate"
-import { parse } from "papaparse"
+import Papa from "papaparse"
 import { utils, write } from "xlsx"
 
 const panel = (page: Page) =>
@@ -38,7 +38,7 @@ async function downloadBatches(page: Page) {
   const files = unzipSync(await readFile((await download.path())!))
   return Object.entries(files).map(([name, data]) => ({
     name,
-    rows: parse<string[]>(strFromU8(data), {
+    rows: Papa.parse<string[]>(strFromU8(data), {
       delimiter: ";",
       dynamicTyping: false,
     }).data,

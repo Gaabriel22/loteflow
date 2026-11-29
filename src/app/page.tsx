@@ -9,13 +9,14 @@ import { PremiumInterest } from "@/components/premium-interest"
 export default function Home() {
   return (
     <>
-      <a href="#conteudo" className="skip-link">
+      <a href="#conteudo" tabIndex={0} className="skip-link">
         Pular para o conteúdo
       </a>
       <header className="border-b border-border bg-card">
         <div className="page-container flex flex-wrap items-center justify-between gap-x-6 gap-y-4 py-5">
           <a
             aria-label="LoteFlow, página inicial"
+            tabIndex={0}
             href="#inicio"
             className="min-w-0 rounded-sm"
           >
@@ -25,12 +26,13 @@ export default function Home() {
             aria-label="Navegação principal"
             className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold"
           >
-            <a className="nav-link" href="#demonstracao">
+            <a className="nav-link" href="#demonstracao" tabIndex={0}>
               Ver exemplo
             </a>
             <a
               className="nav-link inline-flex items-center gap-1"
               href="#importar-csv"
+              tabIndex={0}
             >
               Preparar planilha{" "}
               <ArrowUpRight aria-hidden="true" className="size-4" />

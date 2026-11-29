@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises"
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
-import { parse } from "papaparse"
+import Papa from "papaparse"
 import { utils, write } from "xlsx"
 
 test("prepara 20.000 registros e recupera falha ao iniciar download", async ({
@@ -73,10 +73,13 @@ async function authorizeAndDownload(page: Page) {
     .click()
   const download = await pending
   expect(download.suggestedFilename()).toBe("loteflow-dados.csv")
-  return parse<string[]>(await readFile((await download.path())!, "utf8"), {
-    delimiter: ";",
-    dynamicTyping: false,
-  }).data
+  return Papa.parse<string[]>(
+    await readFile((await download.path())!, "utf8"),
+    {
+      delimiter: ";",
+      dynamicTyping: false,
+    },
+  ).data
 }
 async function mapField(page: Page, field: string, option: string) {
   await page.getByRole("combobox", { name: field, exact: true }).click()
@@ -293,7 +296,7 @@ test("prévia e autorização têm teclado, axe e reflow e permitem cabeçalho i
     .press("Enter")
   const download = await pending
   expect(
-    parse<string[]>(await readFile((await download.path())!, "utf8"), {
+    Papa.parse<string[]>(await readFile((await download.path())!, "utf8"), {
       delimiter: ";",
     }).data,
   ).toEqual([["'=SKU", "Descrição"]])

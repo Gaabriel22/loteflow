@@ -88,7 +88,7 @@ test("limpa o mapeamento ao trocar ou limpar arquivo", async ({ page }) => {
   await expect(mapping).toHaveCount(0)
 })
 
-test("abre opções abaixo do seletor sem alinhar itens sobre outros campos", async ({
+test("abre opções abaixo do seletor quando há espaço sem alinhar itens sobre outros campos", async ({
   page,
 }) => {
   await page.goto("/#importar-csv")
@@ -100,6 +100,9 @@ test("abre opções abaixo do seletor sem alinhar itens sobre outros campos", as
     name: "Relacione colunas a campos de produto",
   })
   const trigger = mapping.getByRole("combobox", { name: "SKU" })
+  await trigger.evaluate((element) =>
+    element.scrollIntoView({ block: "center", behavior: "instant" }),
+  )
   await trigger.click()
 
   const listbox = page.getByRole("listbox")

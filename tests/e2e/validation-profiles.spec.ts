@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises"
 import { expect, test, type Page } from "@playwright/test"
 import AxeBuilder from "@axe-core/playwright"
-import { parse } from "papaparse"
+import Papa from "papaparse"
 import { utils, write } from "xlsx"
 
 async function chooseProfile(page: Page, label: string) {
@@ -86,7 +86,7 @@ test("alterna perfis sem perder trabalho e exporta snapshot completo com fonte",
     .getByRole("button", { name: "Baixar relatório CSV", exact: true })
     .click()
   const download = await pending
-  const report = parse<Record<string, string>>(
+  const report = Papa.parse<Record<string, string>>(
     await readFile((await download.path())!, "utf8"),
     { header: true, delimiter: ";" },
   ).data

@@ -6,7 +6,7 @@ Ferramenta em construção para ajudar lojistas a preparar planilhas de produtos
 
 ## Requisitos
 
-- Node.js `>=24.22.0`
+- Node.js `^24.22.0` ou `^26.12.0`, compatível com o CLI Cloudflare.
 - npm `12.2.1` (registrado em `package.json`)
 
 ## Instalação e comandos
@@ -26,13 +26,20 @@ npm run format:check
 npm test
 npm run test:e2e
 npm run build
+npm run preview
+npm run test:static
+npm run deploy:check
 ```
 
-Instale o navegador do Playwright uma vez antes dos testes E2E:
+Instale os navegadores do Playwright uma vez antes dos testes E2E:
 
 ```powershell
-npx playwright install chromium
+npm run test:browsers
 ```
+
+## Preview e publicação
+
+Para testar a entrega de produção, execute `npm run build`, depois `npm run preview`. O preview Cloudflare abre em `http://127.0.0.1:8787/`, sem backend. `npm run test:static` usa esse artefato; `npm run deploy:check` valida sem publicar. `npm start` também abre o preview estático. Consulte [o procedimento de publicação e rollback](docs/PUBLICACAO.md) antes de configurar conta, URL pública ou executar deploy.
 
 ## Estrutura
 
